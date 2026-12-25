@@ -96,7 +96,11 @@ class TemplateVersions:
         if ignored:
             return True
         from material_renderer.designs import load_designs
-        catalog = self.root / "src/material_renderer/template-designs.json"
+        # Die Materialwerkstatt behält ihren bisherigen Katalogpfad; eigenständige Apps
+        # können denselben Katalog auch neben dem material_renderer-Paket ablegen.
+        catalog = self.root / "src/material_core/template-designs.json"
+        if not catalog.is_file():
+            catalog = self.root / "src/material_renderer/template-designs.json"
         designs = load_designs(catalog, private_root(self.support) / "template-designs.json") if catalog.is_file() else []
         return any(d.get("local_only") and d["id"] in path.stem for d in designs)
 
