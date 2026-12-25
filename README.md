@@ -128,5 +128,15 @@ Die Tests enthalten echte LaTeX- und Typst-Builds sowie HTML-/PDF-Aufrufe über 
 isolierten Worker. In der T3-Umgebung ist `env -u LD_LIBRARY_PATH` nötig; Browsertests
 verwenden `/usr/bin/chromium`.
 
-Die Repository-URL und der Release-/Pin-Prozess werden vor der ersten Veröffentlichung
-ergänzt. Lokal entstandene Commits sind noch keine veröffentlichten Paketstände.
+## Repository und feste Pins
+
+Der Quellcode liegt unter <https://github.com/asbl/material-renderer>. Anwendungen
+sollen einen vollständigen Commit festpinnen, damit Renderer und aufrufende Apps
+gemeinsam aktualisiert werden:
+
+```
+material-renderer @ https://github.com/asbl/material-renderer/archive/<commit>.tar.gz
+```
+
+Die Paketversion allein ist keine Veröffentlichungsfreigabe. Tags, Releases und der
+Einsatz in einer produktiven Umgebung werden getrennt beschlossen.
