@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+import pymupdf
 import pytest
 
 from material_renderer.bundle import build_bundle, bundle_source, encode_bundle
@@ -109,3 +110,68 @@ def test_run_worker_gibt_keine_rohen_prozesslogs_zurueck(payload):
     assert not result["ok"]
     assert "Traceback" not in result.get("error", "")
     assert "/tmp/" not in result.get("error", "")
+
+
+def test_service_rendert_versioniertes_teilbarkeit_profil(tmp_path):
+    root = tmp_path / "source"
+    root.mkdir()
+    source = root / "ab.qmd"
+    source.write_text(
+        "---\ntitle: Teilbarkeit\n"
+        "teilbarkeit: {version: 1, startwert: 10, anzahl: 2, bis: 60, stufe: 1}\n"
+        "format:\n  typst:\n    template: worksheet-mini.typst\n---\n"
+        "# Aufgabe\n\n::: {#tasks .teilbarkeit}\n:::\n",
+        encoding="utf-8",
+    )
+    data = build_bundle(root, source)
+    payload = {"bundle": encode_bundle(data), "text": bundle_source(data), "output": "html"}
+    app = create_app(token=TOKEN, python=sys.executable, timeout=120, concurrency=1)
+    response = TestClient(app).post(
+        "/v1/render", json=payload, headers={"Authorization": f"Bearer {TOKEN}"}
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["content"].count("teilbar?") == 2
+    assert response.json()["warnings"] == []
+
+
+def test_source_date_epoch_is_validated_and_forwarded(tmp_path, monkeypatch):
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "00042")
+    env = _clean_environment(tmp_path, tmp_path / "src/support", tmp_path / "designs.json", 30,
+                             create=False)
+    assert env["SOURCE_DATE_EPOCH"] == "42"
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "ungueltig")
+    with pytest.raises(ValueError, match="SOURCE_DATE_EPOCH"):
+        _clean_environment(tmp_path, tmp_path / "src/support", tmp_path / "designs.json", 30,
+                           create=False)
+
+
+def test_source_date_epoch_makes_typst_pdf_reproducible(tmp_path, monkeypatch):
+    root = tmp_path / "source"
+    root.mkdir()
+    source = root / "ab.qmd"
+    source.write_text(
+        "---\ntitle: Reproduktion\nformat:\n  typst:\n    template: worksheet-mini.typst\n---\n"
+        "# Aufgabe\n\nFormel $x^2$.\n",
+        encoding="utf-8",
+    )
+    data = build_bundle(root, source)
+    payload = {"bundle": encode_bundle(data), "text": bundle_source(data), "output": "pdf"}
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "0")
+    first = _run_worker(payload, sys.executable, 120)
+    second = _run_worker(payload, sys.executable, 120)
+    assert first["ok"], first
+    assert second["ok"], second
+    assert first["content"] == second["content"]
+    with pymupdf.open(stream=base64.b64decode(first["content"]), filetype="pdf") as document:
+        catalog = document.pdf_catalog()
+        assert document.xref_get_key(catalog, "StructTreeRoot")[0] == "xref"
+        assert "Marked true" in document.xref_get_key(catalog, "MarkInfo")[1]
+        assert "/Duplex" in document.xref_get_key(catalog, "ViewerPreferences")[1]
+
+
+def test_invalid_source_date_epoch_is_a_controlled_worker_error(payload, monkeypatch):
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "ungueltig")
+    result = _run_worker(payload, sys.executable, 30)
+    assert not result["ok"]
+    assert result["type"] == "ValueError"
+    assert "SOURCE_DATE_EPOCH" in result["error"]

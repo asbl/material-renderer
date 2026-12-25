@@ -48,11 +48,23 @@ text = bundle_source(paket)                 # portable QMD für einen Editor
 quelle, manifest = extract_bundle(paket, leerer_arbeitsordner, text)
 ```
 
-Das ZIP-Schema heißt `material-renderer.bundle/1`. Alle Einträge werden auf Pfade,
-Duplikate, Symlinks, Größe und SHA-256 geprüft. Das Profil erlaubt nur öffentliche
-Templates, eine feste Filter-Allowlist und primitive Layout-Optionen. Beim Bearbeiten
-werden `format`, `filters`, `execute`, `template-release` und andere aktive Metadaten
-aus dem Text entfernt und durch das geprüfte Profil ersetzt.
+Das ZIP-Schema heißt bei Bundles ohne `teilbarkeit` weiterhin `material-renderer.bundle/1`.
+Bundles mit einem `teilbarkeit`-Profil werden als `material-renderer.bundle/2`
+geschrieben; der Reader akzeptiert beide Versionen, lehnt `teilbarkeit` in Version 1
+aber ausdrücklich ab. Alle Einträge werden auf Pfade, Duplikate, Symlinks, Größe und
+SHA-256 geprüft. Das Profil erlaubt nur öffentliche Templates, eine feste
+Filter-Allowlist und primitive Layout-Optionen. Beim Bearbeiten werden `format`,
+`filters`, `execute`, `template-release` und andere aktive Metadaten aus dem Text
+entfernt und durch das geprüfte Profil ersetzt.
+
+`teilbarkeit` ist eine strikt validierte, deklarative Profilerweiterung. Die
+vorhandene `division_tasks`-/`configure`-Implementierung bleibt der einzige
+Aufgabengenerator; es gibt keine zweite Generatorlogik im Bundle-Adapter. Die
+Optionen `version` und `startwert` sind erforderlich, `anzahl=5`, `bis=60` und
+`stufe=1` werden normalisiert. Unbekannte oder ungültige Optionen werden abgelehnt.
+Der Bearbeitungstext muss inhaltlich exakt mit dem normalisierten Profil
+übereinstimmen; fehlende, veränderte oder ungültige Editorangaben werden nicht
+still ersetzt.
 
 Öffentliche Standardvorlagen ersetzen nicht freigegebene private Vorlagen; das wird
 im Profil als Warnung sichtbar. Private Includes und Filter werden ebenfalls nicht
@@ -99,6 +111,24 @@ Vorlagen lokale TeX-Pakete, muss deren Wurzel ausdrücklich über
 `MATERIAL_RENDERER_TEXMF_HOME` freigegeben werden; andernfalls scheitert der
 PDF-Build mit einer Fehlermeldung, statt stillschweigend auf private Pakete
 zuzugreifen.
+
+### Reproduzierbare Builds
+
+`SOURCE_DATE_EPOCH` ist eine optionale, ausdrücklich weitergereichte
+Reproduktionsvorgabe. Der Worker akzeptiert nur nichtnegative ASCII-UNIX-Zeitstempel
+bis zum Ende des Jahres 9999 (`253_402_300_799`, spätere lehnt Typst ab), normalisiert führende Nullen und meldet ungültige
+Werte als kontrollierten `ValueError`; `build_bundle` prüft gleich und meldet `BundleError`. Ohne die Variable bleibt der bisherige
+Build-Pfad unverändert.
+
+Mit gesetzter Variable verwendet Typst den festen Erstellungszeitpunkt. ZIP-Einträge
+erhalten einen auf den ZIP-Bereich 1980–2107 begrenzten Zeitstempel und werden
+unabhängig von Datei-mtimes geschrieben; dadurch ist auch Epoch 0 zulässig. Bei der
+PDF-Nachbearbeitung für `/Duplex` bleibt die vorhandene Dokument-ID mit
+`no_new_id=True` erhalten. Es werden weder PDF-IDs nachträglich ersetzt noch
+`/StructTreeRoot`, `/MarkInfo` oder andere Barrierefreiheits-Tags deaktiviert.
+Die Byte-Gleichheit wurde für denselben Renderer-, Programm- und
+Abhängigkeitstand durch echte Offline-/Worker-/HTTP-Vergleiche nachgewiesen; aus
+`SOURCE_DATE_EPOCH` allein folgt sie nicht.
 
 Limits: 32 MiB komprimiertes ZIP, 64 MiB entpackter Inhalt, 500 Dateien, 512 KiB
 Bearbeitungstext, 80 MiB Ausgabe, 48 MiB HTTP-Request und 300 s pro Render.

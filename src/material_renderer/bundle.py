@@ -14,6 +14,7 @@ import json
 import math
 import re
 import subprocess
+import time
 import zipfile
 from collections.abc import Mapping
 from pathlib import Path, PurePosixPath
@@ -22,8 +23,11 @@ from material_renderer import template_roots
 from material_renderer.metadata import read_metadata, split_frontmatter, yaml_parser
 from material_renderer.public_solutions import strip_solutions
 from material_renderer.publication_assets import public_body
+from material_renderer.reproducible import source_date_epoch
 
 SCHEMA = "material-renderer.bundle/1"
+SCHEMA_V2 = "material-renderer.bundle/2"
+SUPPORTED_SCHEMAS = frozenset({SCHEMA, SCHEMA_V2})
 MAX_BUNDLE = 32 * 1024 * 1024
 MAX_CONTENT = 64 * 1024 * 1024
 MAX_FILES = 500
@@ -104,6 +108,28 @@ def _scalar(value, key: str):
                     and (not isinstance(v, float) or math.isfinite(v)) for v in value)):
         return value
     raise BundleError(f"Ungültiger Wert für {key}.")
+
+
+def _teilbarkeit_options(value) -> dict:
+    """Validiert ausschließlich die vorhandene deklarative Aufgabendefinition."""
+    from material_renderer.variants import division_tasks
+
+    if not isinstance(value, Mapping):
+        raise BundleError("teilbarkeit muss eine YAML-Tabelle sein.")
+    options = dict(value)
+    try:
+        # Die vorhandene Generatorfunktion bleibt die einzige fachliche
+        # Validierung und Erzeugung der Aufgaben.
+        division_tasks(options)
+    except (KeyError, TypeError, ValueError) as error:
+        raise BundleError(f"Ungültiges teilbarkeit-Profil: {error}") from error
+    return {
+        "version": options["version"],
+        "startwert": options["startwert"],
+        "anzahl": options.get("anzahl", 5),
+        "bis": options.get("bis", 60),
+        "stufe": options.get("stufe", 1),
+    }
 
 
 def _profile_from_metadata(metadata: Mapping, root: Path | None = None) -> dict:
@@ -196,7 +222,7 @@ def _profile_from_metadata(metadata: Mapping, root: Path | None = None) -> dict:
                     partials.append(_public_file("templates", item))
                 except BundleError:
                     warnings.append(f"Template-Partial {Path(item).name} ist nicht öffentlich.")
-    return {
+    profile = {
         "engine": engine,
         "options": clean_options,
         "includes": includes,
@@ -204,12 +230,19 @@ def _profile_from_metadata(metadata: Mapping, root: Path | None = None) -> dict:
         "partials": partials,
         "warnings": warnings,
     }
+    if "teilbarkeit" in metadata:
+        profile["teilbarkeit"] = _teilbarkeit_options(metadata["teilbarkeit"])
+    return profile
 
 
-def validate_profile(profile: Mapping) -> dict:
+def validate_profile(profile: Mapping, *, schema: str | None = None) -> dict:
     """Validiert ein Profil auch beim Entpacken; kein Frontmatter wird vertraut."""
+    if schema is not None and schema not in SUPPORTED_SCHEMAS:
+        raise BundleError("Unbekannte Renderpaket-Version.")
     if not isinstance(profile, Mapping) or profile.get("engine") not in _ENGINES:
         raise BundleError("Unbekanntes Renderprofil.")
+    if schema == SCHEMA and "teilbarkeit" in profile:
+        raise BundleError("teilbarkeit erfordert material-renderer.bundle/2.")
     engine = profile["engine"]
     options = profile.get("options", {})
     if not isinstance(options, Mapping):
@@ -241,12 +274,16 @@ def validate_profile(profile: Mapping) -> dict:
     warnings = profile.get("warnings", [])
     if not isinstance(warnings, list) or not all(isinstance(item, str) and len(item) < 1000 for item in warnings):
         raise BundleError("Ungültige Profilwarnungen.")
-    return {"engine": engine, "options": clean, "includes": includes,
-            "filters": filters, "partials": partials, "warnings": warnings[:30]}
+    cleaned = {"engine": engine, "options": clean, "includes": includes,
+               "filters": filters, "partials": partials, "warnings": warnings[:30]}
+    if "teilbarkeit" in profile:
+        cleaned["teilbarkeit"] = _teilbarkeit_options(profile["teilbarkeit"])
+    return cleaned
 
 
 def sanitize_text(text: str, profile: Mapping, *, resolve: bool = True,
-                  warning_sink: list[str] | None = None) -> str:
+                  warning_sink: list[str] | None = None,
+                  schema: str | None = None) -> str:
     """Übernimmt Text und sichere Kopfangaben, ersetzt aber alles Ausführende.
 
     Mit ``resolve=False`` bleiben logische Dateinamen im transportierten ZIP;
@@ -256,7 +293,7 @@ def sanitize_text(text: str, profile: Mapping, *, resolve: bool = True,
         raise BundleError("Der Bearbeitungstext ist zu groß oder ungültig.")
     if _EXECUTABLE_CELL.search(text) or _EXTERNAL_REFERENCE.search(text):
         raise BundleError("Ausführbare Codezellen oder externe Ressourcen sind im Online-Rendering nicht erlaubt.")
-    profile = validate_profile(profile)
+    profile = validate_profile(profile, schema=schema)
     parts = split_frontmatter(text)
     metadata = read_metadata(text) if parts else {}
     if warning_sink is not None:
@@ -270,6 +307,12 @@ def sanitize_text(text: str, profile: Mapping, *, resolve: bool = True,
     body = re.sub(r"<!--.*?(?:-->|\Z)", "", body, flags=re.S)
     public = {key: metadata[key] for key in ("title", "subtitle", "lang", "lizenz")
               if isinstance(metadata.get(key), str) and len(metadata[key]) <= 500}
+    supplied_teilbarkeit = (_teilbarkeit_options(metadata["teilbarkeit"])
+                            if "teilbarkeit" in metadata else None)
+    if supplied_teilbarkeit != profile.get("teilbarkeit"):
+        raise BundleError("teilbarkeit muss mit dem geprüften Profil übereinstimmen.")
+    if "teilbarkeit" in profile:
+        public["teilbarkeit"] = profile["teilbarkeit"]
     options = dict(profile["options"])
     for key, value in profile["includes"].items():
         options[key] = value
@@ -341,6 +384,21 @@ def _asset_path(path: Path, root: Path, package: Path) -> str | None:
     return relative.as_posix()
 
 
+_ZIP_MIN_EPOCH = 315532800  # 1980-01-01T00:00:00Z
+_ZIP_MAX_EPOCH = 4354819198  # 2107-12-31T23:59:58Z
+
+
+def _reproducible_zip_date() -> tuple[int, ...] | None:
+    try:
+        epoch = source_date_epoch()
+    except ValueError as error:
+        raise BundleError(str(error)) from error
+    if epoch is None:
+        return None
+    timestamp = min(max(epoch, _ZIP_MIN_EPOCH), _ZIP_MAX_EPOCH)
+    return time.gmtime(timestamp)[:6]
+
+
 def build_bundle(root: Path, source: Path, *, runner=subprocess.run) -> bytes:
     """Baut ein Paket aus einer freigegebenen Quelle und ihren Assets."""
     root, source = Path(root).resolve(), Path(source).resolve()
@@ -348,7 +406,9 @@ def build_bundle(root: Path, source: Path, *, runner=subprocess.run) -> bytes:
         raise BundleError("Nur QMD-Quellen innerhalb des Arbeitsbereichs sind erlaubt.")
     original = source.read_text(encoding="utf-8")
     profile = _profile_from_metadata(read_metadata(original), root)
-    clean = sanitize_text(original, profile, resolve=False, warning_sink=profile["warnings"])
+    schema = SCHEMA_V2 if "teilbarkeit" in profile else SCHEMA
+    clean = sanitize_text(original, profile, resolve=False, warning_sink=profile["warnings"],
+                          schema=schema)
     dependencies = _dependencies(root, source, clean, runner)
     package = Path(__file__).resolve().parent
     files: dict[str, str] = {}
@@ -364,15 +424,29 @@ def build_bundle(root: Path, source: Path, *, runner=subprocess.run) -> bytes:
         files[name] = hashlib.sha256(data).hexdigest()
     source_name = source.relative_to(root).as_posix()
     files[source_name] = hashlib.sha256(clean.encode("utf-8")).hexdigest()
-    manifest = {"schema": SCHEMA, "source": source_name, "profile": profile,
-                "files": files, "renderer": 1}
+    manifest = {"schema": schema, "source": source_name, "profile": profile,
+                "files": files, "renderer": 2 if schema == SCHEMA_V2 else 1}
     output = io.BytesIO()
+    reproducible_date = _reproducible_zip_date()
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-        archive.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False, sort_keys=True).encode("utf-8"))
-        archive.writestr(source_name, clean.encode("utf-8"))
+        def write(name: str, data: bytes = b"", path: Path | None = None) -> None:
+            if reproducible_date is None:
+                if path is None:
+                    archive.writestr(name, data)
+                else:
+                    archive.write(path, name)
+                return
+            info = zipfile.ZipInfo(name, date_time=reproducible_date)
+            info.compress_type = archive.compression
+            info.compress_level = archive.compresslevel
+            info.external_attr = 0o600 << 16
+            archive.writestr(info, path.read_bytes() if path is not None else data)
+
+        write("manifest.json", json.dumps(manifest, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+        write(source_name, clean.encode("utf-8"))
         for name in files:
             if name != source_name:
-                archive.write(root / name, name)
+                write(name, path=root / name)
     data = output.getvalue()
     if len(data) > MAX_BUNDLE:
         raise BundleError("Renderpaket ist größer als 32 MiB.")
@@ -401,12 +475,13 @@ def read_manifest(data: bytes) -> dict:
             manifest = json.loads(archive.read("manifest.json"))
     except (zipfile.BadZipFile, KeyError, UnicodeDecodeError, json.JSONDecodeError) as error:
         raise BundleError("Renderpaket ist kein gültiges ZIP mit Manifest.") from error
-    if not isinstance(manifest, dict) or manifest.get("schema") != SCHEMA:
+    if not isinstance(manifest, dict) or manifest.get("schema") not in SUPPORTED_SCHEMAS:
         raise BundleError("Unbekannte Renderpaket-Version.")
+    schema = manifest["schema"]
     source = _relative(manifest.get("source")).as_posix()
     if not source.endswith(".qmd"):
         raise BundleError("Die Paketquelle muss eine QMD-Datei sein.")
-    profile = validate_profile(manifest.get("profile"))
+    profile = validate_profile(manifest.get("profile"), schema=schema)
     files = manifest.get("files")
     if not isinstance(files, dict) or source not in files or len(files) > MAX_FILES:
         raise BundleError("Ungültige Dateiliste im Renderpaket.")
@@ -414,7 +489,7 @@ def read_manifest(data: bytes) -> dict:
         _relative(name)
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
             raise BundleError("Ungültige Prüfsumme im Renderpaket.")
-    return {"schema": SCHEMA, "source": source, "profile": profile, "files": files,
+    return {"schema": schema, "source": source, "profile": profile, "files": files,
             "renderer": manifest.get("renderer")}
 
 
@@ -443,7 +518,8 @@ def extract_bundle(data: bytes, root: Path, text: str | None = None) -> tuple[Pa
     original = source.read_text(encoding="utf-8")
     warnings = list(manifest["profile"].get("warnings", []))
     source.write_text(sanitize_text(original if text is None else text, manifest["profile"],
-                                    warning_sink=warnings), encoding="utf-8")
+                                    warning_sink=warnings, schema=manifest["schema"]),
+                      encoding="utf-8")
     manifest["profile"]["warnings"] = warnings[:30]
     return source, manifest
 

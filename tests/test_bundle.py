@@ -4,6 +4,7 @@ import base64
 import hashlib
 import io
 import json
+import os
 import subprocess
 import zipfile
 from pathlib import Path
@@ -12,13 +13,17 @@ import pytest
 
 from material_renderer.builds import BuildService
 from material_renderer.bundle import (
+    SCHEMA,
+    SCHEMA_V2,
     BundleError,
     build_bundle,
     bundle_source,
     extract_bundle,
     read_manifest,
     sanitize_text,
+    validate_profile,
 )
+from material_renderer.variants import division_tasks
 from material_renderer.publication_assets import public_html
 
 PNG = base64.b64decode(
@@ -222,3 +227,115 @@ def test_zip_traversal_und_veraenderte_hashes_werden_abgelehnt(tmp_path):
             archive.writestr(name, payload)
     with pytest.raises(BundleError, match="Prüfsumme"):
         extract_bundle(output.getvalue(), tmp_path / "worker")
+
+
+def _teilbarkeit_source(root: Path, options="{version: 1, startwert: 10, anzahl: 2, bis: 60, stufe: 1}") -> Path:
+    source = root / "unterricht" / "ab.qmd"
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_text(
+        "---\ntitle: Teilbarkeit\nteilbarkeit: " + options + "\n"
+        "format:\n  typst:\n    template: worksheet-mini.typst\n---\n"
+        "# Aufgabe\n\n::: {#tasks .teilbarkeit}\n:::\n",
+        encoding="utf-8",
+    )
+    return source
+
+
+def test_teilbarkeit_profile_is_v2_and_generates_tasks(tmp_path):
+    root = tmp_path / "werkstatt"
+    source = _teilbarkeit_source(root)
+    data = build_bundle(root, source)
+    manifest = read_manifest(data)
+    assert manifest["schema"] == SCHEMA_V2
+    assert manifest["renderer"] == 2
+    assert manifest["profile"]["teilbarkeit"] == {
+        "version": 1, "startwert": 10, "anzahl": 2, "bis": 60, "stufe": 1,
+    }
+    portable = bundle_source(data)
+    assert "teilbarkeit:" in portable
+
+    workspace = tmp_path / "worker"
+    rendered, _ = extract_bundle(data, workspace, portable)
+    html = public_html(workspace, rendered).read_text(encoding="utf-8")
+    first = division_tasks(manifest["profile"]["teilbarkeit"])[0]
+    assert f"Ist {first[0]} durch {first[1]} teilbar?" in html
+
+
+def test_bundle_without_teilbarkeit_remains_v1(tmp_path):
+    root = tmp_path / "werkstatt"
+    source = _source(root, engine="typst", template="worksheet-mini.typst")
+    manifest = read_manifest(build_bundle(root, source))
+    assert manifest["schema"] == SCHEMA
+    assert manifest["renderer"] == 1
+    assert "teilbarkeit" not in manifest["profile"]
+
+
+@pytest.mark.parametrize("options", [
+    "{version: 1, startwert: 10, anzahl: 0, bis: 60, stufe: 1}",
+    "{version: 1, startwert: 10, anzahl: 2, bis: 60, stufe: 1, execute: true}",
+    "{version: 1, startwert: '10', anzahl: 2, bis: 60, stufe: 1}",
+])
+def test_invalid_teilbarkeit_options_are_rejected(tmp_path, options):
+    source = _teilbarkeit_source(tmp_path / "werkstatt", options)
+    with pytest.raises(BundleError, match="teilbarkeit"):
+        build_bundle(tmp_path / "werkstatt", source)
+
+
+def test_teilbarkeit_profile_cannot_be_downgraded_or_edited(tmp_path):
+    root = tmp_path / "werkstatt"
+    source = _teilbarkeit_source(root)
+    data = build_bundle(root, source)
+    manifest = read_manifest(data)
+    with pytest.raises(BundleError, match="bundle/2"):
+        validate_profile(manifest["profile"], schema=SCHEMA)
+
+    portable = bundle_source(data)
+    with pytest.raises(BundleError, match="übereinstimmen"):
+        extract_bundle(data, tmp_path / "edited", portable.replace("startwert: 10", "startwert: 11", 1))
+
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        entries = {name: archive.read(name) for name in archive.namelist()}
+    downgraded = json.loads(entries["manifest.json"])
+    downgraded["schema"] = SCHEMA
+    entries["manifest.json"] = json.dumps(downgraded).encode()
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, "w") as archive:
+        for name, payload in entries.items():
+            archive.writestr(name, payload)
+    with pytest.raises(BundleError, match="bundle/2"):
+        read_manifest(output.getvalue())
+
+
+def test_teilbarkeit_defaults_are_normalized(tmp_path):
+    root = tmp_path / "werkstatt"
+    source = _teilbarkeit_source(root, "{version: 1, startwert: 10}")
+    manifest = read_manifest(build_bundle(root, source))
+    assert manifest["profile"]["teilbarkeit"] == {
+        "version": 1, "startwert": 10, "anzahl": 5, "bis": 60, "stufe": 1,
+    }
+
+
+@pytest.mark.parametrize("epoch", ["", " 5", "-1", "ungueltig", "253402300800"])
+def test_invalid_source_date_epoch_is_a_bundle_error(tmp_path, monkeypatch, epoch):
+    root = tmp_path / "werkstatt"
+    source = _source(root, engine="typst", template="worksheet-mini.typst")
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", epoch)
+    with pytest.raises(BundleError, match="SOURCE_DATE_EPOCH"):
+        build_bundle(root, source)
+
+
+def test_source_date_epoch_makes_bundle_reproducible(tmp_path, monkeypatch):
+    root = tmp_path / "werkstatt"
+    source = _source(root, body="![Bild](bild.png)")
+    asset = source.parent / "bild.png"
+    asset.write_bytes(PNG)
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "0")
+
+    first = build_bundle(root, source)
+    os.utime(source, (1, 1))
+    os.utime(asset, (2, 2))
+    second = build_bundle(root, source)
+
+    assert first == second
+    with zipfile.ZipFile(io.BytesIO(first)) as archive:
+        assert all(info.date_time == (1980, 1, 1, 0, 0, 0) for info in archive.infolist())

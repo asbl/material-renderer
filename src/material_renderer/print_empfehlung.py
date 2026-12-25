@@ -15,6 +15,7 @@ Plugin-Handler (siehe ``static/print-handlers.js``).
 
 from __future__ import annotations
 
+import os
 import re
 from collections.abc import Mapping
 from pathlib import Path
@@ -186,7 +187,13 @@ def set_pdf_duplex(pdf_path: Path | str, modus: str) -> bool:
             else:
                 neu = f"<< /Duplex {wert} >>"
             document.xref_set_key(katalog, "ViewerPreferences", neu)
-            document.saveIncr()
+            if os.environ.get("SOURCE_DATE_EPOCH") is not None:
+                document.save(
+                    pfad, incremental=True, no_new_id=True,
+                    encryption=pymupdf.PDF_ENCRYPT_KEEP,
+                )
+            else:
+                document.saveIncr()
         return True
     except (OSError, RuntimeError, ValueError, pymupdf.FileDataError):
         return False

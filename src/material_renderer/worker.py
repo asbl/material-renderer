@@ -15,6 +15,8 @@ import subprocess
 from pathlib import Path
 from typing import Mapping
 
+from material_renderer.reproducible import validated_epoch
+
 
 def prepare_support(target: Path) -> Path:
     """Kopiert ausschließlich öffentliche Laufzeitressourcen in ``target``."""
@@ -57,10 +59,14 @@ def prepare_support(target: Path) -> Path:
 
 
 def _clean_environment(workspace: Path, support: Path, designs: Path, timeout: int,
-                       *, create: bool = True, texmf_home: str | None = None) -> dict[str, str]:
+                       *, create: bool = True, texmf_home: str | None = None,
+                       source_date_epoch: str | None = None) -> dict[str, str]:
     """Kleine, explizit erlaubte Umgebung für Pandoc und die Engine."""
     package_src = Path(__file__).resolve().parent.parent
     texmf_home = texmf_home or os.environ.get("MATERIAL_RENDERER_TEXMF_HOME")
+    source_date_epoch = validated_epoch(
+        source_date_epoch if source_date_epoch is not None else os.environ.get("SOURCE_DATE_EPOCH")
+    )
     env = {
         "PATH": "/usr/local/bin:/usr/bin:/bin",
         "HOME": str(workspace / "home"),
@@ -79,6 +85,8 @@ def _clean_environment(workspace: Path, support: Path, designs: Path, timeout: i
         "TEXMFCONFIG": str(workspace / "texmf-config"),
         "XDG_CACHE_HOME": str(workspace / "cache"),
     }
+    if source_date_epoch is not None:
+        env["SOURCE_DATE_EPOCH"] = source_date_epoch
     if texmf_home:
         # Nur der ausdrücklich freigegebene Paketbaum wird gelesen.  TeX
         # schreibt weiterhin nach TEXMFVAR/TEXMFCONFIG im Wegwerfordner.
@@ -129,13 +137,15 @@ def render_request(request: Mapping, workspace: Path, *, timeout: int = 300) -> 
         raise ValueError("Der Worker-Arbeitsbereich muss leer sein.")
     support = workspace / "src" / "support"
     designs = prepare_support(support)
-    # Nur diese eine ausdrücklich freigegebene Lese-Ressource vor dem
+    # Nur ausdrücklich freigegebene Lese- und Reproduktionsvariablen vor dem
     # Löschen sichern; alle anderen Elternvariablen werden verworfen.
     texmf_home = os.environ.get("MATERIAL_RENDERER_TEXMF_HOME")
+    source_date_epoch = os.environ.get("SOURCE_DATE_EPOCH")
     # Ersetzen statt nur ergänzen: Auch ein direkter Aufruf erbt keine Secrets.
     os.environ.clear()
     os.environ.update(_clean_environment(workspace, support, designs, timeout,
-                                         texmf_home=texmf_home))
+                                         texmf_home=texmf_home,
+                                         source_date_epoch=source_date_epoch))
 
     # Erst jetzt dürfen template_roots und BuildService importiert werden.
     from material_renderer.bundle import (

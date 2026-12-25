@@ -109,8 +109,11 @@ def _run_worker(payload: dict, executable: str, timeout: int) -> dict:
         result_path = root / "result.json"
         request_path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         texmf_home = os.environ.get("MATERIAL_RENDERER_TEXMF_HOME", "")
-        env = _clean_environment(workspace, support, designs, timeout, create=False,
-                                 texmf_home=texmf_home or None)
+        try:
+            env = _clean_environment(workspace, support, designs, timeout, create=False,
+                                     texmf_home=texmf_home or None)
+        except ValueError as error:
+            return {"ok": False, "type": "ValueError", "error": str(error)[:2000]}
         command = [executable, "-I", "-m", "material_renderer.worker",
                    "--request", str(request_path), "--result", str(result_path),
                    "--workspace", str(workspace), "--timeout", str(timeout)]
