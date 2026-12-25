@@ -1,0 +1,34 @@
+{
+  "checksum": "3acb86444fd60415da8beaf3f903f59198fa3ddd220cb4c7225f2eb8fb9f7b59",
+  "defaults": {
+    "pdf": {
+      "include-in-header": "src/support/templates/exam-header.tex",
+      "keep-tex": true,
+      "papersize": "a4",
+      "pdf-engine": "pdflatex",
+      "template": "src/support/templates/latex-template.tex",
+      "toc": false
+    }
+  },
+  "files": {
+    "filters/algorithm_sketches.lua": "75d2a7eb9de6feaaf92f7fd3201636d3e804b494fcb979d5571ac529fbc6abec",
+    "filters/antwortfelder.lua": "7f8dd965b82ea91aee22784483a06791c4228b2fc631ddcf1c18fc6294d85c3e",
+    "filters/exam.lua": "2e6bda49c75c75143d28f9b532098e2cb33f7b72c7dfcd493b3af803acbdc1ea",
+    "filters/fraction-rectangle.lua": "df8d608dcaf9bb2166f971d383453d0ffe2bd1a0fa50d6159445fc2a22664be4",
+    "filters/mini-diagnose.lua": "a59c3f6569bb63128f594d52cb0609ce20f2df99b96d25f2b46ffdf1c72894b2",
+    "filters/rechenfolge.lua": "05acc1cc68b886b88ad55577723d7f732adc6c67aa2bd136d99820523dd5d036",
+    "filters/slide-pages.lua": "83f9f50c7e4451beccb7641e5caeb47c28f8811c5c1c33526409645b15db5d6d",
+    "filters/student-dialog.lua": "3d7c199a17cb53502a77816606047b6a8b21853e1418109e7a11ef5dc5599753",
+    "filters/template-context.lua": "b1a18b8d6a4669c07c353881063bd2975e50ae448a292ebf7d0edd354e13e163",
+    "filters/written-multiplication.lua": "91234114d35e95b076b1614cfc9e3e2a447e6d051e7eecc11656a21d658e98e3",
+    "templates/exam-functions.typst": "4d42d226463a5e787f17443129c716efaf1d565990360be88a8e4682e0213e82",
+    "templates/worksheet-mini-diagnose-layout.typst": "d0a835c08cbd2a78ffb905b502883bb2aeec21be3133192b312ef08cd4c45fad",
+    "templates/worksheet-mini-layout.typst": "c6b850521a4f2010154d9d60d67c22f288cc272ac981cd923d21fdac0cac274d",
+    "templates/worksheet-mini.typst": "a5c6aa3a99f498029b0da2de81ff3fd91764af566c5d4cad98c5169e4171be5a"
+  },
+  "layout": "src/support/template-releases/layouts/3d47960a9c1a290c7e098ddc7b1928c2cae2e53d2563302f8b45d3b26601d9b2",
+  "note": "Aktualisiertes Layout",
+  "settings": {},
+  "template": "worksheet-mini.typst",
+  "version": 3
+}

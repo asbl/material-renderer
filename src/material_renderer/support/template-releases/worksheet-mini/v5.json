@@ -1,0 +1,41 @@
+{
+  "checksum": "9faf815c5e9cd1d9c5ced9bef1389032dcbd09745fa46d52a0c2c5a9eaff8e1a",
+  "defaults": {
+    "pdf": {
+      "include-in-header": "src/support/templates/exam-header.tex",
+      "keep-tex": true,
+      "papersize": "a4",
+      "pdf-engine": "pdflatex",
+      "template": "src/support/templates/latex-template.tex",
+      "toc": false
+    },
+    "typst": {
+      "font-paths": [
+        "src/support/fonts/static",
+        "src/support/_local/fonts"
+      ]
+    }
+  },
+  "files": {
+    "filters/algorithm_sketches.lua": "75d2a7eb9de6feaaf92f7fd3201636d3e804b494fcb979d5571ac529fbc6abec",
+    "filters/antwortfelder.lua": "7f8dd965b82ea91aee22784483a06791c4228b2fc631ddcf1c18fc6294d85c3e",
+    "filters/checkup.lua": "b1a5c5acdf785d4776cb5580e3a8f2686ac8dd8fb5b12bdf7049ef16273f7be6",
+    "filters/exam.lua": "36d9f9f181c2c379a89b62300071c134bd1d649e218c38b15d484762c0c14373",
+    "filters/fraction-rectangle.lua": "bd6ac3014a436b0453125620b9b7df084da0e3b5f9d7379784d33bedeeb0854d",
+    "filters/mini-diagnose.lua": "a59c3f6569bb63128f594d52cb0609ce20f2df99b96d25f2b46ffdf1c72894b2",
+    "filters/rechenfolge.lua": "05acc1cc68b886b88ad55577723d7f732adc6c67aa2bd136d99820523dd5d036",
+    "filters/slide-pages.lua": "83f9f50c7e4451beccb7641e5caeb47c28f8811c5c1c33526409645b15db5d6d",
+    "filters/student-dialog.lua": "3d7c199a17cb53502a77816606047b6a8b21853e1418109e7a11ef5dc5599753",
+    "filters/template-context.lua": "b1a18b8d6a4669c07c353881063bd2975e50ae448a292ebf7d0edd354e13e163",
+    "filters/written-multiplication.lua": "91234114d35e95b076b1614cfc9e3e2a447e6d051e7eecc11656a21d658e98e3",
+    "templates/exam-functions.typst": "34c50e6289fa21e68a2da88fa365cac0061cc516663ee7670b38c9d7c27b934c",
+    "templates/worksheet-mini-diagnose-layout.typst": "12174542495c4c580af03d8d47f57e79244afde1a1eff0c08a2728626f691778",
+    "templates/worksheet-mini-layout.typst": "edebc23e7ffe9b8a7d10b7745fda9622865bf07437b1edd7353cf0d45b74bbe7",
+    "templates/worksheet-mini.typst": "5da24e4ad49842dd088de2501a9af9dac23a363beeb81778ec70107df33e3d91"
+  },
+  "layout": "src/support/template-releases/layouts/b9472e01971224e106504e96bd3115fea3bc1972e120b2f1377251ef7dbba93b",
+  "note": "Neue Titel- und Überschriftentypografie; getrennte Schriftwahl und mindestens 0.65 em Zeilenabstand.",
+  "settings": {},
+  "template": "worksheet-mini.typst",
+  "version": 5
+}

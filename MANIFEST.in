@@ -1,0 +1,5 @@
+recursive-include src/material_renderer *.lua *.json
+recursive-include src/material_renderer/support *
+include LICENSE
+include THIRD-PARTY-NOTICES.md
+prune src/material_renderer/support/_local

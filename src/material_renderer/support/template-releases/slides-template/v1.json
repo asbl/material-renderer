@@ -1,0 +1,26 @@
+{
+  "checksum": "e0396a07d5e18602e89486b2fd0598215c0c9253f48ca8ddfe1598cb087e8e76",
+  "defaults": {
+    "pdf": {
+      "include-in-header": "src/support/templates/exam-header.tex",
+      "keep-tex": true,
+      "papersize": "a4",
+      "pdf-engine": "pdflatex",
+      "template": "src/support/templates/latex-template.tex",
+      "toc": false
+    }
+  },
+  "files": {
+    "filters/algorithm_sketches.lua": "75d2a7eb9de6feaaf92f7fd3201636d3e804b494fcb979d5571ac529fbc6abec",
+    "filters/exam.lua": "ee2bec34fe8f2872460b10034945d1f16c8bf679e8f0209cf2558d2a415c2b20",
+    "filters/slide-pages.lua": "83f9f50c7e4451beccb7641e5caeb47c28f8811c5c1c33526409645b15db5d6d",
+    "filters/student-dialog.lua": "102f9fab1cd393fdda639314680a50714e0f34b28ce6106e6c298f135340dce3",
+    "templates/exam-header.tex": "9d003edc848975ea3a101810ab5099f7c05762a9973c2041123754124d8e5cc4",
+    "templates/slides-template.tex": "edca7bc2712e29fe59c9b10ec5521f8a31d3ecc9337199f841bee486d5af673b"
+  },
+  "layout": "src/support/template-releases/layouts/ee7fe0b50ed7738b8e9e5b658fc439a4afc64c3123a67e077fd349509f09e0a4",
+  "note": "Ausgangsstand vor Einführung der Versionierung",
+  "settings": {},
+  "template": "slides-template.tex",
+  "version": 1
+}

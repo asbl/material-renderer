@@ -1,0 +1,52 @@
+{
+  "checksum": "218b38da70cda9f7d3f69bfd7b29f2c91d45b2ed8d8fba1f2e8eef652ee567a4",
+  "defaults": {
+    "pdf": {
+      "include-in-header": "src/support/templates/exam-header.tex",
+      "keep-tex": true,
+      "papersize": "a4",
+      "pdf-engine": "pdflatex",
+      "template": "src/support/templates/latex-template.tex",
+      "toc": false
+    },
+    "typst": {
+      "font-paths": [
+        "src/support/fonts/static",
+        "src/support/_local/fonts"
+      ]
+    }
+  },
+  "files": {
+    "filters/algorithm_sketches.lua": "75d2a7eb9de6feaaf92f7fd3201636d3e804b494fcb979d5571ac529fbc6abec",
+    "filters/antwortfelder.lua": "7f8dd965b82ea91aee22784483a06791c4228b2fc631ddcf1c18fc6294d85c3e",
+    "filters/checkup.lua": "b1a5c5acdf785d4776cb5580e3a8f2686ac8dd8fb5b12bdf7049ef16273f7be6",
+    "filters/exam.lua": "36d9f9f181c2c379a89b62300071c134bd1d649e218c38b15d484762c0c14373",
+    "filters/fraction-rectangle.lua": "bd6ac3014a436b0453125620b9b7df084da0e3b5f9d7379784d33bedeeb0854d",
+    "filters/mini-diagnose.lua": "a59c3f6569bb63128f594d52cb0609ce20f2df99b96d25f2b46ffdf1c72894b2",
+    "filters/rechenfolge.lua": "05acc1cc68b886b88ad55577723d7f732adc6c67aa2bd136d99820523dd5d036",
+    "filters/slide-pages.lua": "83f9f50c7e4451beccb7641e5caeb47c28f8811c5c1c33526409645b15db5d6d",
+    "filters/student-dialog.lua": "3d7c199a17cb53502a77816606047b6a8b21853e1418109e7a11ef5dc5599753",
+    "filters/template-context.lua": "b1a18b8d6a4669c07c353881063bd2975e50ae448a292ebf7d0edd354e13e163",
+    "filters/written-multiplication.lua": "91234114d35e95b076b1614cfc9e3e2a447e6d051e7eecc11656a21d658e98e3",
+    "templates/slide-layout.typst": "932e3886c55abb2b8b667b7705635efc3cc8ff7571e7e687f7451072ca63820a",
+    "templates/slide-retro.typst": "1b0c4d80c4d126f8d1bbfeaa0484dba1b55b673a04cb81013795330aa4263ea0"
+  },
+  "layout": "src/support/template-releases/layouts/890f0131ffa80d814c7825c7fe326954315c6b6d98cd2c029cf8de7207ef0bd2",
+  "note": "Neue Titel- und Überschriftentypografie; getrennte Schriftwahl und mindestens 0.65 em Zeilenabstand.",
+  "settings": {},
+  "slide-design": {
+    "accent": "#f5bb40",
+    "description": "Arcade-Fenster mit harten Pixelschatten, violetten Statusleisten und gelben Rasterakzenten.",
+    "font": "CutePixel",
+    "id": "retro",
+    "ink": "#29213e",
+    "label": "Retro",
+    "motif": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 58\"><path d=\"M18 2h8v8h8v8h-8v8h-8v-8h-8v-8h8z\" fill=\"#f5bb40\"/><path d=\"M43 27h6v6h6v6h-6v6h-6v-6h-6v-6h6z\" fill=\"#7041ac\"/></svg>",
+    "paper": "#f2eafa",
+    "primary": "#7041ac",
+    "radius": 0,
+    "slide_background": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1600\" height=\"900\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#f2eafa\"/><rect x=\"40\" y=\"40\" width=\"1536\" height=\"120\" rx=\"0\" fill=\"#29213e\" stroke=\"#29213e\" stroke-width=\"0\"/><rect x=\"32\" y=\"32\" width=\"1536\" height=\"120\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#29213e\" stroke-width=\"3\"/><rect x=\"40\" y=\"184\" width=\"1536\" height=\"644\" rx=\"0\" fill=\"#29213e\" stroke=\"#29213e\" stroke-width=\"0\"/><rect x=\"32\" y=\"176\" width=\"1536\" height=\"644\" rx=\"0\" fill=\"white\" stroke=\"#7041ac\" stroke-width=\"4\"/><rect x=\"32\" y=\"32\" width=\"1536\" height=\"12\" rx=\"0\" fill=\"#7041ac\" stroke=\"#7041ac\" stroke-width=\"0\"/><rect x=\"24\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"56\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"88\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"120\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"152\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"184\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"216\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"248\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"280\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"312\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"344\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"376\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"408\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"440\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"472\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"504\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"536\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"568\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"600\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"632\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"664\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"696\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"728\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"760\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"792\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"824\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"856\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"888\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"920\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"952\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"984\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1016\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1048\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1080\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1112\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1144\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1176\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1208\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1240\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1272\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1304\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1336\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1368\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1400\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1432\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1464\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1496\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1528\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><rect x=\"1560\" y=\"832\" width=\"16\" height=\"8\" rx=\"0\" fill=\"#f5bb40\" stroke=\"#f5bb40\" stroke-width=\"0\"/><path d=\"M16 200v584M1584 200v584\" fill=\"none\" stroke=\"#7041ac\" stroke-width=\"4\" stroke-dasharray=\"8 12\"/></svg>"
+  },
+  "template": "slide-retro.typst",
+  "version": 4
+}

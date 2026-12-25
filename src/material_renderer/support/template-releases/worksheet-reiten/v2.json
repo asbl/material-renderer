@@ -1,0 +1,29 @@
+{
+  "checksum": "07fd58ac0ac915b0735f858a426abc830a2732f3673c11099fa607fc12176ea7",
+  "defaults": {
+    "pdf": {
+      "include-in-header": "src/support/templates/exam-header.tex",
+      "keep-tex": true,
+      "papersize": "a4",
+      "pdf-engine": "pdflatex",
+      "template": "src/support/templates/latex-template.tex",
+      "toc": false
+    }
+  },
+  "files": {
+    "filters/algorithm_sketches.lua": "75d2a7eb9de6feaaf92f7fd3201636d3e804b494fcb979d5571ac529fbc6abec",
+    "filters/exam.lua": "ee2bec34fe8f2872460b10034945d1f16c8bf679e8f0209cf2558d2a415c2b20",
+    "filters/slide-pages.lua": "83f9f50c7e4451beccb7641e5caeb47c28f8811c5c1c33526409645b15db5d6d",
+    "filters/student-dialog.lua": "102f9fab1cd393fdda639314680a50714e0f34b28ce6106e6c298f135340dce3",
+    "filters/template-context.lua": "b1a18b8d6a4669c07c353881063bd2975e50ae448a292ebf7d0edd354e13e163",
+    "templates/exam-functions.typst": "c9e4bfc437c502c9f5d3554faf86572cbaca5a861984153c55e2a841950c2294",
+    "templates/student-fields.typst": "450b928543efa61e75b4535b1cb3f6d5832c53e9fc9f0ebb33a500925c96239c",
+    "templates/worksheet-design.typst": "8f0da87c42e62f6643b777c4dbe17b199da0d6e7f2dc727638b000f6155c8c76",
+    "templates/worksheet-reiten.typst": "98febb64daf1fa8a66a7d72845b3c62d8e4009c808736709ca138fc4d6922be6"
+  },
+  "layout": "src/support/template-releases/layouts/224487d304658aa13f797a2976e666ad9a4bf8113481306a3946d7f02e102990",
+  "note": "Aktualisiertes Layout",
+  "settings": {},
+  "template": "worksheet-reiten.typst",
+  "version": 2
+}

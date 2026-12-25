@@ -1,0 +1,19 @@
+{
+  "files": {
+    "src/support/template-releases/contexts/assets/9d003edc848975ea3a101810ab5099f7c05762a9973c2041123754124d8e5cc4.tex": "9d003edc848975ea3a101810ab5099f7c05762a9973c2041123754124d8e5cc4",
+    "src/support/template-releases/contexts/assets/b1a18b8d6a4669c07c353881063bd2975e50ae448a292ebf7d0edd354e13e163.lua": "b1a18b8d6a4669c07c353881063bd2975e50ae448a292ebf7d0edd354e13e163"
+  },
+  "filter": "src/support/template-releases/contexts/assets/b1a18b8d6a4669c07c353881063bd2975e50ae448a292ebf7d0edd354e13e163.lua",
+  "options": {
+    "include-in-header": [
+      "src/support/template-releases/contexts/assets/9d003edc848975ea3a101810ab5099f7c05762a9973c2041123754124d8e5cc4.tex"
+    ],
+    "keep-tex": true,
+    "papersize": "a4",
+    "pdf-engine": "pdflatex",
+    "toc": false
+  },
+  "original": {
+    "include-in-header": "exam-header.tex"
+  }
+}

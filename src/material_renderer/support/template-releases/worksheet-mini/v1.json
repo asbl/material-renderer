@@ -1,0 +1,34 @@
+{
+  "checksum": "07543b5bbe177acfde8a54f80c3850d3fb9ee698b82db55d99ff1663a5dd4049",
+  "defaults": {
+    "pdf": {
+      "include-in-header": "src/support/templates/exam-header.tex",
+      "keep-tex": true,
+      "papersize": "a4",
+      "pdf-engine": "pdflatex",
+      "template": "src/support/templates/latex-template.tex",
+      "toc": false
+    }
+  },
+  "files": {
+    "filters/algorithm_sketches.lua": "75d2a7eb9de6feaaf92f7fd3201636d3e804b494fcb979d5571ac529fbc6abec",
+    "filters/antwortfelder.lua": "7f8dd965b82ea91aee22784483a06791c4228b2fc631ddcf1c18fc6294d85c3e",
+    "filters/exam.lua": "2e6bda49c75c75143d28f9b532098e2cb33f7b72c7dfcd493b3af803acbdc1ea",
+    "filters/fraction-rectangle.lua": "df8d608dcaf9bb2166f971d383453d0ffe2bd1a0fa50d6159445fc2a22664be4",
+    "filters/mini-diagnose.lua": "a59c3f6569bb63128f594d52cb0609ce20f2df99b96d25f2b46ffdf1c72894b2",
+    "filters/rechenfolge.lua": "05acc1cc68b886b88ad55577723d7f732adc6c67aa2bd136d99820523dd5d036",
+    "filters/slide-pages.lua": "83f9f50c7e4451beccb7641e5caeb47c28f8811c5c1c33526409645b15db5d6d",
+    "filters/student-dialog.lua": "3d7c199a17cb53502a77816606047b6a8b21853e1418109e7a11ef5dc5599753",
+    "filters/template-context.lua": "b1a18b8d6a4669c07c353881063bd2975e50ae448a292ebf7d0edd354e13e163",
+    "filters/written-multiplication.lua": "91234114d35e95b076b1614cfc9e3e2a447e6d051e7eecc11656a21d658e98e3",
+    "templates/exam-functions.typst": "655801b4cd8611498e35de1a4928a17b61085c5c677a444412a5f9abcf767443",
+    "templates/worksheet-mini-diagnose-layout.typst": "839615820a920f12ce961a92f377cc3838fa7e3e4d5686e5905366fe2a279891",
+    "templates/worksheet-mini-layout.typst": "673d9843675137c80313e759a557bb894b79ff443ab394be2359e521fd20a743",
+    "templates/worksheet-mini.typst": "a5c6aa3a99f498029b0da2de81ff3fd91764af566c5d4cad98c5169e4171be5a"
+  },
+  "layout": "src/support/template-releases/layouts/84f05385f853610d9dd1d850be3e01afbc64bda90b5fb8eaa280ad6bc57de329",
+  "note": "Ausgangsstand vor Einführung der Versionierung",
+  "settings": {},
+  "template": "worksheet-mini.typst",
+  "version": 1
+}

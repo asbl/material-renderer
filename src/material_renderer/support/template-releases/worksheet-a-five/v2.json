@@ -1,0 +1,33 @@
+{
+  "checksum": "bd8c2475e707b6487090b525b943386ad82604972f234903dea3ace8db72b085",
+  "defaults": {
+    "pdf": {
+      "include-in-header": "src/support/templates/exam-header.tex",
+      "keep-tex": true,
+      "papersize": "a4",
+      "pdf-engine": "pdflatex",
+      "template": "src/support/templates/latex-template.tex",
+      "toc": false
+    }
+  },
+  "files": {
+    "filters/algorithm_sketches.lua": "75d2a7eb9de6feaaf92f7fd3201636d3e804b494fcb979d5571ac529fbc6abec",
+    "filters/antwortfelder.lua": "f40083f8befe1785055e7ab8c0e97a5003796894084910aa768b23169449ec4a",
+    "filters/exam.lua": "2e6bda49c75c75143d28f9b532098e2cb33f7b72c7dfcd493b3af803acbdc1ea",
+    "filters/fraction-rectangle.lua": "df8d608dcaf9bb2166f971d383453d0ffe2bd1a0fa50d6159445fc2a22664be4",
+    "filters/mini-diagnose.lua": "a59c3f6569bb63128f594d52cb0609ce20f2df99b96d25f2b46ffdf1c72894b2",
+    "filters/rechenfolge.lua": "2c882d5301a0209f854179af05a747a3086a038057559f88ba86de65ee944c53",
+    "filters/slide-pages.lua": "83f9f50c7e4451beccb7641e5caeb47c28f8811c5c1c33526409645b15db5d6d",
+    "filters/student-dialog.lua": "3d7c199a17cb53502a77816606047b6a8b21853e1418109e7a11ef5dc5599753",
+    "filters/template-context.lua": "b1a18b8d6a4669c07c353881063bd2975e50ae448a292ebf7d0edd354e13e163",
+    "filters/written-multiplication.lua": "91234114d35e95b076b1614cfc9e3e2a447e6d051e7eecc11656a21d658e98e3",
+    "templates/exam-functions.typst": "655801b4cd8611498e35de1a4928a17b61085c5c677a444412a5f9abcf767443",
+    "templates/worksheet-a-five-layout.typst": "dd768c980880b3929f5ae8dd10dece6799d801851855ae3351b371ccafccf0dc",
+    "templates/worksheet-a-five.typst": "74136f19a80459384d278f0fffc33e771dc995632547ce995817dc515f31c2e9"
+  },
+  "layout": "src/support/template-releases/layouts/898774a8b2f195e5b1d59fcd129b8b2352eac34f44c552e3f0250b83f267187a",
+  "note": "Aktualisiertes Layout",
+  "settings": {},
+  "template": "worksheet-a-five.typst",
+  "version": 2
+}

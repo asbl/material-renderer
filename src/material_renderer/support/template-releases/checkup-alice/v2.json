@@ -1,0 +1,37 @@
+{
+  "checksum": "974b5c41f916fccdb559cdb2b9b7f2c55a214cd251a102f826cc06042c967246",
+  "defaults": {
+    "pdf": {
+      "include-in-header": "src/support/templates/exam-header.tex",
+      "keep-tex": true,
+      "papersize": "a4",
+      "pdf-engine": "pdflatex",
+      "template": "src/support/templates/latex-template.tex",
+      "toc": false
+    },
+    "typst": {
+      "font-paths": [
+        "src/support/_local/fonts"
+      ]
+    }
+  },
+  "files": {
+    "filters/algorithm_sketches.lua": "75d2a7eb9de6feaaf92f7fd3201636d3e804b494fcb979d5571ac529fbc6abec",
+    "filters/antwortfelder.lua": "7f8dd965b82ea91aee22784483a06791c4228b2fc631ddcf1c18fc6294d85c3e",
+    "filters/checkup.lua": "3e763625e87b8af7285dc8815be0e3c9d7aaa4cbd35df96552a6807b75e85412",
+    "filters/exam.lua": "870e9c92cbf67f4f036991a611cf0542be70c8c3bbc387525a0d1bb72e0b755e",
+    "filters/fraction-rectangle.lua": "bd6ac3014a436b0453125620b9b7df084da0e3b5f9d7379784d33bedeeb0854d",
+    "filters/mini-diagnose.lua": "a59c3f6569bb63128f594d52cb0609ce20f2df99b96d25f2b46ffdf1c72894b2",
+    "filters/rechenfolge.lua": "05acc1cc68b886b88ad55577723d7f732adc6c67aa2bd136d99820523dd5d036",
+    "filters/slide-pages.lua": "83f9f50c7e4451beccb7641e5caeb47c28f8811c5c1c33526409645b15db5d6d",
+    "filters/student-dialog.lua": "3d7c199a17cb53502a77816606047b6a8b21853e1418109e7a11ef5dc5599753",
+    "filters/template-context.lua": "b1a18b8d6a4669c07c353881063bd2975e50ae448a292ebf7d0edd354e13e163",
+    "filters/written-multiplication.lua": "91234114d35e95b076b1614cfc9e3e2a447e6d051e7eecc11656a21d658e98e3",
+    "templates/checkup-alice.typst": "f62e0de09db6c452193cb4988c6eab1ce137660b25faff1a862abf3282286092"
+  },
+  "layout": "src/support/template-releases/layouts/fcfea6865c5404080a18d592e55da14ccb9fe2e19cea8a222147cc742381be8b",
+  "note": "Aktualisiertes Layout",
+  "settings": {},
+  "template": "checkup-alice.typst",
+  "version": 2
+}

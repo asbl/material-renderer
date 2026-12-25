@@ -1,0 +1,28 @@
+{
+  "checksum": "1abcb70d414e4242447cb1f6daea2cfe50f46f94b7c3b067aeb7c76e00976f4c",
+  "defaults": {
+    "pdf": {
+      "include-in-header": "src/support/templates/exam-header.tex",
+      "keep-tex": true,
+      "papersize": "a4",
+      "pdf-engine": "pdflatex",
+      "template": "src/support/templates/latex-template.tex",
+      "toc": false
+    }
+  },
+  "files": {
+    "filters/algorithm_sketches.lua": "75d2a7eb9de6feaaf92f7fd3201636d3e804b494fcb979d5571ac529fbc6abec",
+    "filters/exam.lua": "ee2bec34fe8f2872460b10034945d1f16c8bf679e8f0209cf2558d2a415c2b20",
+    "filters/slide-pages.lua": "83f9f50c7e4451beccb7641e5caeb47c28f8811c5c1c33526409645b15db5d6d",
+    "filters/student-dialog.lua": "102f9fab1cd393fdda639314680a50714e0f34b28ce6106e6c298f135340dce3",
+    "templates/exam-functions.typst": "c9e4bfc437c502c9f5d3554faf86572cbaca5a861984153c55e2a841950c2294",
+    "templates/student-fields.typst": "450b928543efa61e75b4535b1cb3f6d5832c53e9fc9f0ebb33a500925c96239c",
+    "templates/worksheet-design.typst": "a1fc71c3fa69d10377cf95d72d92518a50458dcfdf5e5d9c00d9cc2b82ab1ea5",
+    "templates/worksheet-reiten.typst": "98febb64daf1fa8a66a7d72845b3c62d8e4009c808736709ca138fc4d6922be6"
+  },
+  "layout": "src/support/template-releases/layouts/ae3e68625fa8206bdfa6d404bda78fe0f1a94467dea3e0a03c369105bbd81c27",
+  "note": "Ausgangsstand vor Einführung der Versionierung",
+  "settings": {},
+  "template": "worksheet-reiten.typst",
+  "version": 1
+}
