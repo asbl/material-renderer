@@ -188,6 +188,9 @@ class BuildService:
             env["TYPST_FONT_PATHS"] = os.pathsep.join(
                 [str(fonts), *filter(None, [env.get("TYPST_FONT_PATHS", "")])]
             )
+        from material_renderer.bausteine import catalog_dirs
+        env["MATERIAL_CATALOG_DIRS"] = os.pathsep.join(
+            str(path) for path in catalog_dirs(template_roots.SUPPORT, os.environ.get("MATERIAL_PRIVATE_DIR") or "_local"))
         env.pop("MATERIAL_TEMPLATE_FILTER_DIR", None)
         reference = read_metadata(text).get("template-release")
         if reference:
@@ -322,6 +325,11 @@ class BuildService:
         if MARKERS.search(text):
             digest.update(f"{variant}:{answers}".encode())
             dependencies.update((FILTER, FILTER.with_suffix(".py")))
+        from material_renderer import bausteine
+        if bausteine.MARKERS.search(text):
+            dependencies.update((bausteine.FILTER, bausteine.FILTER.with_suffix(".py")))
+            for folder in bausteine.catalog_dirs(template_roots.SUPPORT):
+                dependencies.update(folder.glob("*.typst"))
         visited = set()
         support = template_roots.SUPPORT
         renderer = os.environ.get("MATERIAL_RENDERER", "pandoc")

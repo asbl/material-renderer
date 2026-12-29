@@ -202,6 +202,8 @@ def resolve_pandoc(root: Path, source: Path, text: str, *, public=False) -> Late
     from material_renderer.variants import configure
     inputs = LatexInput(text, writer, metadata, options, list(filters.values()), template, includes, html, partials)
     configure(inputs)
+    from material_renderer import bausteine
+    bausteine.configure(inputs)
     return inputs
 
 
