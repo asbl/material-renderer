@@ -1,5 +1,6 @@
 """Quell-Syntax für Rechen- und Layoutbausteine, unabhängig von der Vorlagenfassung."""
 from pathlib import Path
+import os
 import re
 
 FILTER = Path(__file__).with_name("bausteine.lua")
@@ -9,8 +10,9 @@ MARKERS = re.compile(
 )
 
 
-def catalog_dirs(support, private="_local"):
-    """Private Katalogeinträge gehen den eingebauten vor."""
+def catalog_dirs(support):
+    """Private Katalogeinträge (MATERIAL_PRIVATE_DIR) gehen den eingebauten vor."""
+    private = os.environ.get("MATERIAL_PRIVATE_DIR") or "_local"
     return [Path(support) / private / "templates/zeichnungen", Path(support) / "templates/zeichnungen"]
 
 

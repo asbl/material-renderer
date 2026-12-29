@@ -190,7 +190,7 @@ class BuildService:
             )
         from material_renderer.bausteine import catalog_dirs
         env["MATERIAL_CATALOG_DIRS"] = os.pathsep.join(
-            str(path) for path in catalog_dirs(template_roots.SUPPORT, os.environ.get("MATERIAL_PRIVATE_DIR") or "_local"))
+            str(path) for path in catalog_dirs(template_roots.SUPPORT))
         env.pop("MATERIAL_TEMPLATE_FILTER_DIR", None)
         reference = read_metadata(text).get("template-release")
         if reference:
